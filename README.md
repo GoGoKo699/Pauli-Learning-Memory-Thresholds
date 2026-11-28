@@ -18,6 +18,14 @@ Let $`n`$ be the number of channel qubits and $`w`$ the maximum requested Pauli 
 
 This equivalence uses the reset-permitting coherent-width model below; it is not a claim of feasibility at fixed initial purity. The acquisition procedure knows the complete family of supports and axes through weight $`w`$, but it does not know which member will be requested. It produces a reusable record from which that later coefficient can be estimated. Every channel invocation is charged, including invocations inside long coherent blocks. The upper protocol uses local Pauli measurements and partial Bell references; the lower bound allows arbitrary known quantum processing within the width budget.
 
+## Run the processor-noise characterization
+
+1. **Prepare one partial-Bell probe.** Set the largest request weight, target coefficient error, and failure budget. Use the [simultaneous guarantee](science/partial_bell.md#simultaneous-guarantee) to choose the number of fresh shots. On each shot, choose a uniform subset of sites to pair with the available references. Prepare those Bell pairs with Hadamards and CNOTs. On every other site choose an independent uniform X, Y, or Z axis and prepare its positive eigenstate.
+2. **Call the device and keep the record.** Apply the ordinary memoryless Pauli channel once to all system qubits. Undo Bell preparation and measure the paired qubits in the computational basis. Measure every other qubit along its preparation axis. Save the paired sites, unpaired axes, Bell labels, and measurement signs.
+3. **Estimate the requested coefficient.** Use a record only when every requested unpaired axis matches. Multiply the corresponding Bell-label commutation signs and unpaired measurement signs, then divide by the [usability probability for that weight](science/partial_bell.md#exact-usability-probability). Assign zero to the other records and average over every shot. The resulting signed coefficient describes how the device noise changes the requested Pauli expectation.
+
+The [resource account](science/partial_bell.md#physical-and-classical-resources) charges fresh preparations, reference qubits, one device call per shot, local readout, record storage, and the scan for each requested coefficient.
+
 ## Principal results
 
 Write $`n-k`$ for the missing reference width and $`R=w(n-k)/n`$. Here $`\epsilon`$ is the additive coefficient error, $`\delta`$ the failure allowance, and $`M_w=\sum_{u=0}^w\binom nu3^u`$ the number of Pauli labels through weight $`w`$, including the known identity coefficient. The exact finite statements and proofs have the following homes.
