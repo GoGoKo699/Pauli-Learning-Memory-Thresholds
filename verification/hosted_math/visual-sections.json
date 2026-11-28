@@ -1,0 +1,14 @@
+{
+  "README.md": [
+    "Run the processor-noise characterization"
+  ],
+  "science/partial_bell.md": [
+    "What one experiment records",
+    "Compatibility with a requested target",
+    "Simultaneous guarantee",
+    "Physical and classical resources"
+  ],
+  "learning/WORKED_EXAMPLE.md": [
+    "One physical setting"
+  ]
+}
